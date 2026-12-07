@@ -103,8 +103,11 @@ section.block{padding:88px 0}
 
 /* quotes */
 .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-blockquote{margin:0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;font-size:18px;font-weight:500}
-blockquote footer{margin-top:16px;font-size:14px;color:var(--muted);font-weight:600}
+blockquote{margin:0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;font-size:18px;font-weight:500;display:flex;flex-direction:column;justify-content:space-between;gap:24px;position:relative}
+blockquote:before{content:"“";font-family:"Bricolage Grotesque",Georgia,serif;font-size:72px;line-height:.6;color:var(--lime-deep);display:block;height:28px}
+blockquote footer{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:400;color:var(--ink)}
+.who-av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:var(--teal-deep);flex:none}
+.who-meta{display:block;color:var(--muted);font-size:13.5px}
 
 /* faq */
 details{border-top:1px solid var(--line);padding:20px 0}
@@ -257,11 +260,11 @@ footer.site{padding:0 0 48px;color:var(--muted);font-size:14px;display:flex;just
 
   <section class="block" style="padding-top:0">
     <h2>What members said</h2>
-    <p class="intro">From the round 1 feedback form.</p>
+    <p class="intro">In their own words.</p>
     <div class="quotes">
-      <blockquote>“It's part of my life now. My body feels stiff if I don't exercise.”<footer>Round 1 member</footer></blockquote>
-      <blockquote>“I enjoyed every bit about it.”<footer>Round 1 member</footer></blockquote>
-      <blockquote>“I thought I would be the last one, because I missed most of my days.”<footer>Round 1 Most Improved winner</footer></blockquote>
+      <blockquote><span>It's part of my life now. My body feels stiff if I don't exercise.</span><footer><span class="who-av" style="background:#C9F28B">K</span><span><b>Kaynee</b><span class="who-meta">🇵🇭 Perfect month, all 28 days</span></span></footer></blockquote>
+      <blockquote><span>I enjoyed every bit about it.</span><footer><span class="who-av" style="background:#FFD27A">A</span><span><b>Adam</b><span class="who-meta">🇬🇧 Perfect month, all 28 days</span></span></footer></blockquote>
+      <blockquote><span>I thought I would be the last one, because I missed most of my days.</span><footer><span class="who-av" style="background:#B8E3F2">H</span><span><b>Hannah</b><span class="who-meta">🌱 Round 1 Most Improved</span></span></footer></blockquote>
     </div>
   </section>
 
