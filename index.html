@@ -69,6 +69,32 @@ nav .btn{padding:11px 20px;font-size:15px}
 .spotted .joke{font-weight:700;color:#fff;font-size:16px;margin-top:3px}
 .star{width:48px;height:48px;border-radius:8px;flex:none;background:linear-gradient(160deg,#FFC83C,#FF8C3C 55%,#F0508C);display:grid;place-items:center;color:#fff;font-size:26px}
 
+
+/* animated check-in */
+.mock-body{height:420px;overflow:hidden}
+.mock .msg{opacity:0;transform:translateY(12px);transition:opacity .45s ease,transform .45s ease}
+.mock .msg.show{opacity:1;transform:none}
+.reacts{height:30px}
+.react{display:inline-block;margin-top:6px;background:#373A54;border:1px solid #5865F2;color:#fff;border-radius:8px;padding:1px 8px;font-size:13px;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.react.show{transform:scale(1)}
+.ask{color:#DBDEE1}
+.hbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.hbtns span{background:#5865F2;color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:4px;transition:transform .15s ease,background .3s ease}
+.hbtns span.press{transform:scale(.92);background:#4752C4}
+.hbtns span.ok{background:#248046}
+.bot-col .done{display:none}
+.bot-col.answered .ask,.bot-col.answered .hbtns{display:none}
+.bot-col.answered .done{display:block;animation:fadein .4s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.typing{height:22px;margin-top:10px;display:flex;align-items:center;gap:8px;color:#B5BAC1;font-size:13px;opacity:0;transition:opacity .25s ease}
+.typing.show{opacity:1}
+.typing b{color:#DBDEE1}
+.dots{display:inline-flex;gap:3px}
+.dots i{width:6px;height:6px;border-radius:50%;background:#B5BAC1;animation:blink 1.2s infinite}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+@media (max-width:520px){.mock-body{height:520px}}
+
 /* stats */
 .band{background:var(--teal-deep);color:#fff;padding:72px 0}
 .band h2{font-size:clamp(30px,4vw,44px);max-width:20ch}
@@ -195,29 +221,39 @@ footer.site{padding:0 0 48px;color:var(--muted);font-size:14px;display:flex;just
       <p class="small">Takes 1 minute to sign up. Runs on Discord.</p>
     </div>
 
-    <div class="mock" aria-label="Example of a Proofpod check-in on Discord">
+    <div class="mock" aria-label="Animated example of a Proofpod check-in on Discord">
       <div class="ch"># pod-2-asia</div>
-      <div class="msg">
-        <div class="av" style="background:#E0C8A8"></div>
-        <div><div class="name">Sam <span class="t">2:24 PM</span></div><div class="photo"></div></div>
-      </div>
-      <div class="msg">
-        <div class="av" style="background:#E8524A"></div>
-        <div>
-          <div class="name">Proofpod<span class="app">APP</span><span class="t">2:24 PM</span></div>
-          <div class="cheer">You did the thing! 🙌</div>
-          <div>✅ <b style="color:#fff">Drink 2L water</b> · 📸 photo</div>
-          <div>Today <b>17 pts</b> · ⭐ all 3 done! · 🫂 whole pod done!</div>
-          <div class="sub">Podmates: react ✅ to confirm</div>
+      <div class="mock-body">
+        <div class="msg m-sam">
+          <div class="av" style="background:#E0C8A8"></div>
+          <div>
+            <div class="name">Sam <span class="t">2:24 PM</span></div>
+            <div class="photo"></div>
+            <div class="reacts"><span class="react">✅ 1</span></div>
+          </div>
+        </div>
+        <div class="msg m-bot">
+          <div class="av" style="background:#E8524A"></div>
+          <div class="bot-col">
+            <div class="name">Proofpod<span class="app">APP</span><span class="t">2:24 PM</span></div>
+            <div class="ask">Nice! Which habit is this for? · 📸 photo</div>
+            <div class="hbtns"><span>1 · Morning walk</span><span class="pick">2 · Drink 2L water</span><span>3 · Read 10 pages</span></div>
+            <div class="done">
+              <div class="cheer">You did the thing! 🙌</div>
+              <div>✅ <b style="color:#fff">Drink 2L water</b> · 📸 photo</div>
+              <div>Today <b>17 pts</b> · ⭐ all 3 done! · 🫂 whole pod done!</div>
+            </div>
+          </div>
+        </div>
+        <div class="msg m-joke">
+          <div class="av" style="visibility:hidden"></div>
+          <div class="spotted" style="flex:1">
+            <div style="flex:1"><div class="lbl">✨ PROOFPOD SPOTTED SOMETHING</div><div class="joke">Plants are jealous of how well you water yourself 🌱</div></div>
+            <div class="star">✦</div>
+          </div>
         </div>
       </div>
-      <div class="msg" style="margin-bottom:0">
-        <div class="av" style="visibility:hidden"></div>
-        <div class="spotted" style="flex:1">
-          <div style="flex:1"><div class="lbl">✨ PROOFPOD SPOTTED SOMETHING</div><div class="joke">Plants are jealous of how well you water yourself 🌱</div></div>
-          <div class="star">✦</div>
-        </div>
-      </div>
+      <div class="typing"><span class="dots"><i></i><i></i><i></i></span><span class="who"><b>Sam</b> is typing…</span></div>
     </div>
   </header>
 </div>
@@ -309,7 +345,31 @@ footer.site{padding:0 0 48px;color:var(--muted);font-size:14px;display:flex;just
     <a class="btn lime" href="https://forms.gle/FygZAKFQvsb5U54t9">Join round 2, it's free →</a>
   </section>
 
-  <footer class="site"><span>© 2026 Proofpod</span><span>Made with 💚 by Rohan</span></footer>
+  <footer class="site"><span>© 2026 Proofpod</span><span>Made by Rohan</span></footer>
 </div>
+<script>
+(function(){
+  var m=document.querySelector('.mock'); if(!m) return;
+  var q=function(s){return m.querySelector(s)};
+  var sam=q('.m-sam'), bot=q('.m-bot'), joke=q('.m-joke'), col=q('.bot-col'), react=q('.react'),
+      typing=q('.typing'), who=q('.typing .who'), pick=q('.hbtns .pick');
+  function final(){[sam,bot,joke].forEach(function(e){e.classList.add('show')});col.classList.add('answered');react.classList.add('show')}
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){final();return}
+  var steps=[
+    [0,function(){[sam,bot,joke].forEach(function(e){e.classList.remove('show')});col.classList.remove('answered');react.classList.remove('show');pick.classList.remove('press','ok');who.innerHTML='<b>Sam</b> is typing…';typing.classList.add('show')}],
+    [1700,function(){typing.classList.remove('show');sam.classList.add('show')}],
+    [2300,function(){who.innerHTML='<b>Proofpod</b> is typing…';typing.classList.add('show')}],
+    [3300,function(){typing.classList.remove('show');bot.classList.add('show')}],
+    [4700,function(){pick.classList.add('press')}],
+    [4950,function(){pick.classList.remove('press');pick.classList.add('ok')}],
+    [5400,function(){col.classList.add('answered')}],
+    [6400,function(){react.classList.add('show')}],
+    [7500,function(){joke.classList.add('show')}]
+  ];
+  var LOOP=12500;
+  function run(){steps.forEach(function(s){setTimeout(s[1],s[0])});setTimeout(run,LOOP)}
+  run();
+})();
+</script>
 </body>
 </html>
