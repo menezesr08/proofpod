@@ -55,7 +55,7 @@ nav .btn{padding:11px 20px;font-size:15px}
 .mock{background:var(--discord);border-radius:20px;padding:22px;color:var(--discord-text);font-size:15px;box-shadow:0 30px 60px -20px rgba(22,60,53,.45);transform:rotate(1.2deg)}
 .mock .ch{display:flex;align-items:center;gap:8px;color:#949BA4;font-weight:600;font-size:14px;padding-bottom:14px;border-bottom:1px solid #3F4147;margin-bottom:16px}
 .msg{display:flex;gap:12px;margin-bottom:14px}
-.av{width:40px;height:40px;border-radius:50%;flex:none}
+.av{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:700;font-size:16px}
 .name{font-weight:600;color:#F2F3F5}
 .name .t{color:#949BA4;font-weight:400;font-size:12px;margin-left:6px}
 .app{background:#5865F2;color:#fff;font-size:10px;font-weight:700;padding:1px 5px;border-radius:3px;margin-left:4px;vertical-align:2px}
@@ -65,19 +65,33 @@ nav .btn{padding:11px 20px;font-size:15px}
 .btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .btns span{background:#248046;color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:4px}
 .btns span.p{background:#5865F2}
-.spotted{margin-top:4px;background:#2B2D31;border-left:4px solid #F1C40F;border-radius:8px;padding:12px 14px;display:flex;gap:12px;align-items:center}
-.spotted .lbl{font-size:11px;letter-spacing:.06em;color:#B5BAC1;font-weight:600}
-.spotted .joke{font-weight:700;color:#fff;font-size:16px;margin-top:3px}
-.star{width:48px;height:48px;border-radius:8px;flex:none;background:linear-gradient(160deg,#FFC83C,#FF8C3C 55%,#F0508C);display:grid;place-items:center;color:#fff;font-size:26px}
-
-
 /* animated check-in */
-.mock-body{height:500px;overflow:hidden}
-.mock .msg{opacity:0;transform:translateY(12px);transition:opacity .45s ease,transform .45s ease}
-.mock .msg.show{opacity:1;transform:none}
-.reacts{height:30px}
-.react{display:inline-block;margin-top:6px;background:#373A54;border:1px solid #5865F2;color:#fff;border-radius:8px;padding:1px 8px;font-size:13px;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
-.react.show{transform:scale(1)}
+.mock-body{height:500px;overflow:hidden;position:relative}
+.chat,.lb{position:absolute;inset:0;transition:opacity .6s ease,transform .6s ease}
+.chat.out{opacity:0;transform:translateY(-20px)}
+.col{position:absolute;left:0;right:0;top:0;transition:transform .6s ease}
+.mock .msg{display:none}
+.mock .msg.show{display:flex;animation:fadein .45s ease}
+.reacts{height:30px;display:flex;gap:6px}
+.react{display:none;margin-top:6px;background:#2B2D31;border:1px solid #3F4147;color:#fff;border-radius:8px;padding:1px 8px;font-size:13px}
+.react.me{background:#373A54;border-color:#5865F2}
+.react.show{display:inline-block;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+.react.bump{animation:bump .3s ease}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes bump{50%{transform:scale(1.25)}}
+.lb{opacity:0;transform:translateY(20px);pointer-events:none}
+.lb.show{opacity:1;transform:none}
+.lb h3{font-size:20px;color:#fff;margin:2px 0 4px}
+.lb .s{color:#949BA4;font-size:13px;margin-bottom:16px}
+.rows{position:relative}
+.row{position:absolute;left:0;right:0;height:60px;display:flex;align-items:center;gap:12px;padding:0 16px;border-radius:12px;background:#2B2D31;transition:top .9s cubic-bezier(.5,0,.2,1)}
+.row .pos{width:26px;font-weight:800;font-size:18px;color:#949BA4}
+.row .nm{flex:1;font-weight:600;font-size:16px;color:#F2F3F5}
+.row .pts{font-weight:800;font-size:17px;color:#fff}
+.row.me{background:var(--teal);box-shadow:0 0 0 2px var(--lime);z-index:2}
+.row.me .pos{color:var(--lime)}
+.up{color:var(--lime);font-weight:700;font-size:13px;margin-left:6px;opacity:0;transition:opacity .4s}
+.up.show{opacity:1}
 .ask{color:#DBDEE1}
 .hbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .hbtns span{background:#5865F2;color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:4px;transition:transform .15s ease,background .3s ease}
@@ -225,16 +239,17 @@ footer.site{padding:0 0 48px;color:var(--muted);font-size:14px;display:flex;just
     <div class="mock" aria-label="Animated example of a Proofpod check-in on Discord">
       <div class="ch"># pod-2-asia</div>
       <div class="mock-body">
+       <div class="chat"><div class="col">
         <div class="msg m-sam">
-          <div class="av" style="background:#E0C8A8"></div>
+          <div class="av" style="background:#E0C8A8">S</div>
           <div>
             <div class="name">Sam <span class="t">2:24 PM</span></div>
             <div class="photo" role="img" aria-label="Photo of a water bottle"></div>
-            <div class="reacts"><span class="react">✅ 1</span></div>
+            <div class="reacts"><span class="react me r-c">✅ <b>1</b></span><span class="react r-f">🔥 <b>1</b></span><span class="react r-m">💪 1</span></div>
           </div>
         </div>
         <div class="msg m-bot">
-          <div class="av" style="background:#E8524A"></div>
+          <div class="av" style="background:#E8524A">P</div>
           <div class="bot-col">
             <div class="name">Proofpod<span class="app">APP</span><span class="t">2:24 PM</span></div>
             <div class="ask">Nice! Which habit is this for? · 📸 photo</div>
@@ -242,17 +257,23 @@ footer.site{padding:0 0 48px;color:var(--muted);font-size:14px;display:flex;just
             <div class="done">
               <div class="cheer">You did the thing! 🙌</div>
               <div>✅ <b style="color:#fff">Drink 2L water</b> · 📸 photo</div>
-              <div>Today <b>17 pts</b> · ⭐ all 3 done! · 🫂 whole pod done!</div>
+              <div>Today <b>17 pts</b> · ⭐ all 3 done!</div>
             </div>
           </div>
         </div>
-        <div class="msg m-joke">
-          <div class="av" style="visibility:hidden"></div>
-          <div class="spotted" style="flex:1">
-            <div style="flex:1"><div class="lbl">✨ PROOFPOD SPOTTED SOMETHING</div><div class="joke">Plants are jealous of how well you water yourself 🌱</div></div>
-            <div class="star">✦</div>
-          </div>
+        <div class="msg m-c1"><div class="av" style="background:#9B7BE0">P</div><div><div class="name">Priya <span class="t">2:26 PM</span></div><div>nice one Sam 💧</div></div></div>
+        <div class="msg m-c2"><div class="av" style="background:#4FA3D9">L</div><div><div class="name">Leo <span class="t">2:27 PM</span></div><div>day 12, let's go 🔥</div></div></div>
+       </div></div>
+       <div class="lb" aria-hidden="true">
+        <h3>🏆 Leaderboard</h3><div class="s">Week 2 · Day 12</div>
+        <div class="rows">
+          <div class="row" data-a="0" data-b="0"><span class="pos">1</span><span class="nm">Maya</span><span class="pts">198</span></div>
+          <div class="row" data-a="1" data-b="2"><span class="pos">2</span><span class="nm">Jonah</span><span class="pts">187</span></div>
+          <div class="row" data-a="2" data-b="3"><span class="pos">3</span><span class="nm">Aisha</span><span class="pts">181</span></div>
+          <div class="row" data-a="3" data-b="4"><span class="pos">4</span><span class="nm">Leo</span><span class="pts">176</span></div>
+          <div class="row me" data-a="4" data-b="1"><span class="pos">5</span><span class="nm">Sam <span class="up">▲ 3</span></span><span class="pts sp">172</span></div>
         </div>
+       </div>
       </div>
       <div class="typing"><span class="dots"><i></i><i></i><i></i></span><span class="who"><b>Sam</b> is typing…</span></div>
     </div>
@@ -352,22 +373,50 @@ footer.site{padding:0 0 48px;color:var(--muted);font-size:14px;display:flex;just
 (function(){
   var m=document.querySelector('.mock'); if(!m) return;
   var q=function(s){return m.querySelector(s)};
-  var sam=q('.m-sam'), bot=q('.m-bot'), joke=q('.m-joke'), col=q('.bot-col'), react=q('.react'),
-      typing=q('.typing'), who=q('.typing .who'), pick=q('.hbtns .pick');
-  function final(){[sam,bot,joke].forEach(function(e){e.classList.add('show')});col.classList.add('answered');react.classList.add('show')}
-  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){final();return}
+  var ch=q('.ch'), chat=q('.chat'), col=q('.col'), lb=q('.lb'), bot=q('.bot-col'), pick=q('.hbtns .pick'),
+      typing=q('.typing'), who=q('.typing .who'), sp=q('.sp'), up=q('.up'),
+      msgs=[].slice.call(m.querySelectorAll('.msg')), reacts=[].slice.call(m.querySelectorAll('.react')),
+      rows=[].slice.call(m.querySelectorAll('.row')), body=q('.mock-body'), timers=[];
+  function scroll(){col.style.transform='translateY('+Math.min(0,body.clientHeight-col.scrollHeight)+'px)'}
+  function show(c){q(c).classList.add('show');scroll()}
+  function type(w){if(w){who.innerHTML='<b>'+w+'</b> is typing…';typing.classList.add('show')}else typing.classList.remove('show')}
+  function bump(c,n){var e=q(c);if(n)e.querySelector('b').textContent=n;e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}
+  function place(k){rows.forEach(function(r){r.style.top=(r.dataset[k]*70)+'px';r.querySelector('.pos').textContent=+r.dataset[k]+1})}
+  function reset(){
+    msgs.concat(reacts).forEach(function(e){e.classList.remove('show','bump')});
+    q('.r-c b').textContent='1';q('.r-f b').textContent='1';
+    bot.classList.remove('answered');pick.classList.remove('press','ok');
+    chat.classList.remove('out');lb.classList.remove('show');ch.textContent='# pod-2-asia';
+    col.style.transform='';sp.textContent='172';up.classList.remove('show');place('a');
+  }
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    reset();msgs.forEach(function(e){e.classList.add('show')});q('.r-c b').textContent='4';q('.r-f b').textContent='2';
+    reacts.forEach(function(e){e.classList.add('show')});bot.classList.add('answered');scroll();return}
   var steps=[
-    [0,function(){[sam,bot,joke].forEach(function(e){e.classList.remove('show')});col.classList.remove('answered');react.classList.remove('show');pick.classList.remove('press','ok');who.innerHTML='<b>Sam</b> is typing…';typing.classList.add('show')}],
-    [1700,function(){typing.classList.remove('show');sam.classList.add('show')}],
-    [2300,function(){who.innerHTML='<b>Proofpod</b> is typing…';typing.classList.add('show')}],
-    [3300,function(){typing.classList.remove('show');bot.classList.add('show')}],
-    [4700,function(){pick.classList.add('press')}],
-    [4950,function(){pick.classList.remove('press');pick.classList.add('ok')}],
-    [5400,function(){col.classList.add('answered')}],
-    [6400,function(){react.classList.add('show')}],
-    [7500,function(){joke.classList.add('show')}]
+    [0,function(){reset();type('Sam')}],
+    [1500,function(){type();show('.m-sam')}],
+    [2000,function(){type('Proofpod')}],
+    [2900,function(){type();show('.m-bot')}],
+    [4000,function(){pick.classList.add('press')}],
+    [4250,function(){pick.classList.remove('press');pick.classList.add('ok')}],
+    [4650,function(){bot.classList.add('answered');scroll()}],
+    [5600,function(){q('.r-c').classList.add('show')}],
+    [6100,function(){bump('.r-c',2)}],
+    [6400,function(){q('.r-f').classList.add('show')}],
+    [6700,function(){bump('.r-c',3)}],
+    [7000,function(){q('.r-m').classList.add('show')}],
+    [7300,function(){bump('.r-c',4)}],
+    [7600,function(){bump('.r-f',2)}],
+    [8100,function(){type('Priya')}],
+    [8900,function(){type();show('.m-c1')}],
+    [9400,function(){type('Leo')}],
+    [10200,function(){type();show('.m-c2')}],
+    [12000,function(){chat.classList.add('out');lb.classList.add('show');ch.textContent='# leaderboard'}],
+    [13200,function(){var t0=performance.now();(function f(t){var p=Math.min(1,(t-t0)/900);sp.textContent=Math.round(172+17*p);if(p<1)requestAnimationFrame(f)})(t0)}],
+    [14300,function(){place('b')}],
+    [15200,function(){up.classList.add('show')}]
   ];
-  var LOOP=12500;
+  var LOOP=19500;
   function run(){steps.forEach(function(s){setTimeout(s[1],s[0])});setTimeout(run,LOOP)}
   run();
 })();
