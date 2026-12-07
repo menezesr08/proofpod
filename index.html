@@ -102,10 +102,16 @@ section.block{padding:88px 0}
 .list span{color:var(--muted);font-size:15px}
 
 /* quotes */
-.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.quotes .wall{grid-column:1/-1}
 blockquote{margin:0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;font-size:18px;font-weight:500;display:flex;flex-direction:column;justify-content:space-between;gap:24px;position:relative}
 blockquote:before{content:"“";font-family:"Bricolage Grotesque",Georgia,serif;font-size:72px;line-height:.6;color:var(--lime-deep);display:block;height:28px}
 blockquote footer{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:400;color:var(--ink)}
+.wall{background:var(--teal-deep);border-radius:22px;padding:26px;color:#fff;display:flex;flex-direction:column;gap:16px}
+.wall-title{font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:800;font-size:20px;color:var(--lime)}
+.wall-quotes{display:flex;flex-wrap:wrap;gap:8px}
+.wall-quotes span{background:rgba(255,255,255,.08);border:1px solid rgba(201,242,139,.25);border-radius:14px;padding:8px 12px;font-size:14.5px;line-height:1.35}
+.wall-quotes span:nth-child(3n+1){background:rgba(201,242,139,.16)}
 .who-av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:var(--teal-deep);flex:none}
 .who-meta{display:block;color:var(--muted);font-size:13.5px}
 
@@ -264,7 +270,18 @@ footer.site{padding:0 0 48px;color:var(--muted);font-size:14px;display:flex;just
     <div class="quotes">
       <blockquote><span>It's part of my life now. My body feels stiff if I don't exercise.</span><footer><span class="who-av" style="background:#C9F28B">K</span><span><b>Kaynee</b><span class="who-meta">🇵🇭 Perfect month, all 28 days</span></span></footer></blockquote>
       <blockquote><span>I enjoyed every bit about it.</span><footer><span class="who-av" style="background:#FFD27A">A</span><span><b>Adam</b><span class="who-meta">🇬🇧 Perfect month, all 28 days</span></span></footer></blockquote>
-      <blockquote><span>I thought I would be the last one, because I missed most of my days.</span><footer><span class="who-av" style="background:#B8E3F2">H</span><span><b>Hannah</b><span class="who-meta">🌱 Round 1 Most Improved</span></span></footer></blockquote>
+      <div class="wall" aria-label="More things members said">
+        <div class="wall-title">More from our members 💬</div>
+        <div class="wall-quotes">
+          <span>“It really cheered me on”</span>
+          <span>“I used to drink less than 1L 🤣”</span>
+          <span>“Showing up had a great impact”</span>
+          <span>“I'm enjoying this a lot”</span>
+          <span>“I hate when the bot messages me first before I complete my tasks 😭”</span>
+          <span>“Everything is great as it is”</span>
+          <span>“Build the life you want ‼️”</span>
+        </div>
+      </div>
     </div>
   </section>
 
