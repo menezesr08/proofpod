@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proofpod: build habits with a group that keeps you honest</title>
+<meta name="description" content="Proofpod is a free 4-week habit challenge. Pick 3 daily habits, join a small pod, and check in every day with proof. Round 2 starts Monday 4 January.">
+<meta property="og:title" content="Proofpod: build habits with a group that keeps you honest">
+<meta property="og:description" content="A free 4-week habit challenge on Discord. Round 2 starts Monday 4 January.">
+<meta property="og:image" content="img/wrapped-example.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232C6B5F'/%3E%3Cg fill='%23C9F28B'%3E%3Ccircle cx='32' cy='15' r='5'/%3E%3Ccircle cx='15' cy='28' r='5'/%3E%3Ccircle cx='49' cy='28' r='5'/%3E%3Ccircle cx='22' cy='47' r='5'/%3E%3Ccircle cx='42' cy='47' r='5'/%3E%3C/g%3E%3Cpath d='M25 32l5 5 10-10' stroke='white' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#2C6B5F; --teal-deep:#163C35; --lime:#C9F28B; --lime-deep:#9FD45A;
+  --paper:#F6F3EC; --ink:#14201D; --muted:#5D6B67; --line:#E3DED2; --card:#FFFFFF;
+  --discord:#313338; --discord-text:#DBDEE1;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;padding:16px 26px;border-radius:999px;font-size:17px;transition:transform .15s ease, background .15s ease}
+.btn:hover{transform:translateY(-2px);background:var(--teal-deep)}
+.btn.lime{background:var(--lime);color:var(--teal-deep)}
+.btn.lime:hover{background:#d8f8a6}
+.ghost{font-weight:600;color:var(--teal);text-decoration:none;border-bottom:2px solid var(--lime-deep)}
+
+/* nav */
+nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.brand{display:flex;align-items:center;gap:12px;font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:800;font-size:22px;text-decoration:none}
+.brand svg{width:38px;height:38px}
+nav .btn{padding:11px 20px;font-size:15px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:40px 0 80px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;color:var(--teal)}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--lime-deep);box-shadow:0 0 0 4px rgba(159,212,90,.25)}
+.hero h1{font-size:clamp(44px,6vw,76px);font-weight:800;margin:22px 0 20px}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--lime) 62%)}
+.hero p.lead{font-size:20px;color:var(--muted);max-width:30ch;margin:0 0 32px}
+.hero .ctas{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.small{font-size:14px;color:var(--muted);margin-top:16px}
+
+/* discord mock */
+.mock{background:var(--discord);border-radius:20px;padding:22px;color:var(--discord-text);font-size:15px;box-shadow:0 30px 60px -20px rgba(22,60,53,.45);transform:rotate(1.2deg)}
+.mock .ch{display:flex;align-items:center;gap:8px;color:#949BA4;font-weight:600;font-size:14px;padding-bottom:14px;border-bottom:1px solid #3F4147;margin-bottom:16px}
+.msg{display:flex;gap:12px;margin-bottom:14px}
+.av{width:40px;height:40px;border-radius:50%;flex:none}
+.name{font-weight:600;color:#F2F3F5}
+.name .t{color:#949BA4;font-weight:400;font-size:12px;margin-left:6px}
+.app{background:#5865F2;color:#fff;font-size:10px;font-weight:700;padding:1px 5px;border-radius:3px;margin-left:4px;vertical-align:2px}
+.photo{margin-top:6px;width:190px;height:120px;border-radius:10px;background:linear-gradient(135deg,#8fb7c9,#3d6f86);position:relative;overflow:hidden}
+.photo:after{content:"💧";position:absolute;font-size:56px;left:50%;top:50%;transform:translate(-50%,-50%)}
+.cheer{font-size:19px;font-weight:700;color:#fff;margin:2px 0 6px}
+.sub{color:#949BA4;font-size:12.5px}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.btns span{background:#248046;color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:4px}
+.btns span.p{background:#5865F2}
+.spotted{margin-top:4px;background:#2B2D31;border-left:4px solid #F1C40F;border-radius:8px;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.spotted .lbl{font-size:11px;letter-spacing:.06em;color:#B5BAC1;font-weight:600}
+.spotted .joke{font-weight:700;color:#fff;font-size:16px;margin-top:3px}
+.star{width:48px;height:48px;border-radius:8px;flex:none;background:linear-gradient(160deg,#FFC83C,#FF8C3C 55%,#F0508C);display:grid;place-items:center;color:#fff;font-size:26px}
+
+/* stats */
+.band{background:var(--teal-deep);color:#fff;padding:72px 0}
+.band h2{font-size:clamp(30px,4vw,44px);max-width:20ch}
+.band .kicker{color:var(--lime);font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+.stat{border:1px solid rgba(201,242,139,.25);border-radius:20px;padding:26px 22px;background:rgba(255,255,255,.03)}
+.stat b{display:block;font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:52px;line-height:1;color:var(--lime)}
+.stat span{display:block;margin-top:10px;color:#C9D6D2;font-size:15px}
+
+/* steps */
+section.block{padding:88px 0}
+.block h2{font-size:clamp(32px,4.4vw,50px);margin-bottom:14px}
+.block .intro{color:var(--muted);font-size:18px;max-width:52ch;margin:0 0 44px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px}
+.step .n{width:44px;height:44px;border-radius:12px;background:var(--lime);color:var(--teal-deep);display:grid;place-items:center;font-weight:800;font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:22px;margin-bottom:18px}
+.step h3{font-size:24px;margin-bottom:8px}
+.step p{margin:0;color:var(--muted)}
+.points{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+.points span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
+
+/* wrapped */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.phone{justify-self:center;width:min(320px,80vw);border-radius:30px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(20,32,29,.45);border:8px solid #111}
+.phone img{display:block;width:100%}
+.list{list-style:none;padding:0;margin:24px 0 0}
+.list li{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.list li:last-child{border-bottom:1px solid var(--line)}
+.list .ic{font-size:22px}
+.list b{display:block}
+.list span{color:var(--muted);font-size:15px}
+
+/* quotes */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+blockquote{margin:0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;font-size:18px;font-weight:500}
+blockquote footer{margin-top:16px;font-size:14px;color:var(--muted);font-weight:600}
+
+/* faq */
+details{border-top:1px solid var(--line);padding:20px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:24px;color:var(--teal);line-height:1}
+details[open] summary:after{content:"–"}
+details p{color:var(--muted);margin:12px 0 0;max-width:65ch}
+
+/* final cta */
+.final{background:var(--teal);color:#fff;border-radius:32px;padding:64px 40px;text-align:center;margin:0 0 72px;position:relative;overflow:hidden}
+.final h2{font-size:clamp(34px,5vw,58px);margin-bottom:14px}
+.final p{color:#D9EAE5;font-size:19px;margin:0 0 30px}
+.final .date{display:inline-block;background:rgba(255,255,255,.12);border-radius:999px;padding:8px 16px;font-weight:600;margin-bottom:22px}
+footer.site{padding:0 0 48px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media (max-width:900px){
+  .hero,.split{grid-template-columns:1fr}
+  .hero{padding-top:16px;gap:40px}
+  .mock{transform:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .steps,.quotes{grid-template-columns:1fr}
+  .split .phone{order:-1}
+}
+@media (max-width:520px){
+  .wrap{padding:0 16px}
+  nav .btn{display:none}
+  .stat b{font-size:40px}
+  .final{padding:48px 22px;border-radius:24px}
+  .hero p.lead{font-size:18px}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav>
+    <a class="brand" href="#">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#2C6B5F"/><g fill="#C9F28B"><circle cx="32" cy="15" r="5"/><circle cx="15" cy="28" r="5"/><circle cx="49" cy="28" r="5"/><circle cx="22" cy="47" r="5"/><circle cx="42" cy="47" r="5"/></g><path d="M25 32l5 5 10-10" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Proofpod
+    </a>
+    <a class="btn" href="SIGNUP_URL">Join round 2</a>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <span class="eyebrow"><span class="dot"></span>Round 2 starts Monday 4 January</span>
+      <h1>Build habits with a group that keeps you <em>honest</em>.</h1>
+      <p class="lead">A free 4-week habit challenge. Pick 3 daily habits, join a small pod, and show proof every day.</p>
+      <div class="ctas">
+        <a class="btn" href="SIGNUP_URL">Join round 2, it's free →</a>
+        <a class="ghost" href="#how">How it works</a>
+      </div>
+      <p class="small">Takes 1 minute to sign up. Runs on Discord.</p>
+    </div>
+
+    <div class="mock" aria-label="Example of a Proofpod check-in on Discord">
+      <div class="ch"># pod-2-asia</div>
+      <div class="msg">
+        <div class="av" style="background:#E0C8A8"></div>
+        <div><div class="name">Sam <span class="t">2:24 PM</span></div><div class="photo"></div></div>
+      </div>
+      <div class="msg">
+        <div class="av" style="background:#E8524A"></div>
+        <div>
+          <div class="name">Proofpod<span class="app">APP</span><span class="t">2:24 PM</span></div>
+          <div class="cheer">You did the thing! 🙌</div>
+          <div>✅ <b style="color:#fff">Drink 2L water</b> · 📸 photo</div>
+          <div>Today <b>17 pts</b> · ⭐ all 3 done! · 🫂 whole pod done!</div>
+          <div class="sub">Podmates: react ✅ to confirm</div>
+        </div>
+      </div>
+      <div class="msg" style="margin-bottom:0">
+        <div class="av" style="visibility:hidden"></div>
+        <div class="spotted" style="flex:1">
+          <div style="flex:1"><div class="lbl">✨ PROOFPOD SPOTTED SOMETHING</div><div class="joke">Plants are jealous of how well you water yourself 🌱</div></div>
+          <div class="star">✦</div>
+        </div>
+      </div>
+    </div>
+  </header>
+</div>
+
+<section class="band">
+  <div class="wrap">
+    <div class="kicker">Round 1 results</div>
+    <h2>28 days. Real people. Real proof.</h2>
+    <div class="stats">
+      <div class="stat"><b>509</b><span>habits checked in</span></div>
+      <div class="stat"><b>78%</b><span>came with photo or voice proof</span></div>
+      <div class="stat"><b>3</b><span>members who never missed a habit, all 28 days</span></div>
+      <div class="stat"><b>5/5</b><span>rating from every member who gave feedback</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="block" id="how">
+    <h2>How it works</h2>
+    <p class="intro">Simple enough to do every day. Social enough that you actually do it.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Pick 3 habits</h3><p>Anything that matters to you: exercise, study, reading, water, sleep, prayer, your side project. Small ones count.</p></div>
+      <div class="step"><div class="n">2</div><h3>Join your pod</h3><p>You're placed in a small group of people in a similar time zone. They see your check-ins, and you see theirs.</p></div>
+      <div class="step"><div class="n">3</div><h3>Check in with proof</h3><p>Post a photo, voice note or quick message. Tap which habit it was. The bot does the rest.</p></div>
+    </div>
+    <div class="points">
+      <span>📸 Points for every habit</span><span>🔥 Streaks</span><span>🏆 Leaderboard &amp; prizes</span><span>🫂 Pod standings</span><span>⏰ Daily reminders</span><span>😄 A bot with jokes</span>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="split">
+      <div>
+        <h2>Your month, in one picture</h2>
+        <p class="intro" style="margin-bottom:0">At the end of every round, each member gets their own Proofpod summary: stats, streaks, achievements and a calendar of every day they showed up.</p>
+        <ul class="list">
+          <li><span class="ic">📅</span><div><b>See every day at a glance</b><span>Points for each day, and a star for every day you did all 3 habits.</span></div></li>
+          <li><span class="ic">🏅</span><div><b>Unlock achievements</b><span>Never Missed, On Fire, Bookworm, Early Bird and more.</span></div></li>
+          <li><span class="ic">📈</span><div><b>Watch yourself grow</b><span>Your points each week, side by side.</span></div></li>
+        </ul>
+      </div>
+      <div class="phone"><img src="img/wrapped-example.jpg" alt="An example Proofpod summary card with stats, achievements and a monthly calendar" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <h2>What members said</h2>
+    <p class="intro">From the round 1 feedback form.</p>
+    <div class="quotes">
+      <blockquote>“It's part of my life now. My body feels stiff if I don't exercise.”<footer>Round 1 member</footer></blockquote>
+      <blockquote>“I enjoyed every bit about it.”<footer>Round 1 member</footer></blockquote>
+      <blockquote>“I thought I would be the last one, because I missed most of my days.”<footer>Round 1 Most Improved winner</footer></blockquote>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0" id="faq">
+    <h2>Questions</h2>
+    <details><summary>Is it really free?</summary><p>Yes. Proofpod is completely free to join, and the prizes are paid by the organiser.</p></details>
+    <details><summary>What do I need?</summary><p>Just a free Discord account. Everything happens in our Discord server: your pod, check-ins, points and the leaderboard.</p></details>
+    <details><summary>What counts as proof?</summary><p>A photo (your workout, your book, your water bottle, a screenshot of your steps or study timer), a voice note, or a quick text. Photos and voice notes earn more points.</p></details>
+    <details><summary>What if I miss a day?</summary><p>That's completely normal. Missing one day doesn't break a habit, quitting does. Just check in again the next day.</p></details>
+    <details><summary>How much time does it take?</summary><p>Checking in takes a few seconds. The habits themselves are up to you. Start small.</p></details>
+    <details><summary>What are the prizes?</summary><p>There's a prize for the top score and one for the most improved member. Everyone also gets their own end-of-round summary.</p></details>
+  </section>
+
+  <section class="final">
+    <span class="date">📅 Round 2 starts Monday 4 January</span>
+    <h2>Start 2027 with proof.</h2>
+    <p>3 habits. 4 weeks. A small group that's got your back.</p>
+    <a class="btn lime" href="SIGNUP_URL">Join round 2, it's free →</a>
+  </section>
+
+  <footer class="site"><span>© 2026 Proofpod</span><span>Made with 💚 by Rohan</span></footer>
+</div>
+</body>
+</html>
