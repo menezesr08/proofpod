@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -211,11 +211,60 @@ footer.site{padding:0 0 48px;color:var(--muted);font-size:14px;display:flex;just
   .final{padding:48px 22px;border-radius:24px}
   .hero p.lead{font-size:18px}
 }
+
+/* ===== motion & polish ===== */
+:root{--ease:cubic-bezier(.22,1,.36,1)}
+body{overflow-x:hidden}
+.navbar{position:sticky;top:0;z-index:50;transition:background .35s var(--ease),box-shadow .35s var(--ease),backdrop-filter .35s}
+.navbar nav{transition:padding .35s var(--ease)}
+.navbar.scrolled{background:rgba(246,243,236,.78);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 rgba(20,32,29,.08),0 10px 30px -18px rgba(20,32,29,.35)}
+.navbar.scrolled nav{padding:12px 0}
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--lime-deep),var(--lime));z-index:60}
+.wrap{position:relative}
+.glow{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none;z-index:-1}
+.glow.g1{width:520px;height:520px;right:-120px;top:20px;background:radial-gradient(circle,rgba(201,242,139,.75),transparent 65%);animation:drift 16s ease-in-out infinite alternate}
+.glow.g2{width:420px;height:420px;left:-180px;top:260px;background:radial-gradient(circle,rgba(44,107,95,.35),transparent 65%);animation:drift 20s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(-40px,50px) scale(1.08)}}
+.btn{position:relative;overflow:hidden;box-shadow:0 10px 24px -12px rgba(22,60,53,.6);transition:transform .25s var(--ease),background .25s ease,box-shadow .25s ease}
+.btn:hover{transform:translateY(-3px);box-shadow:0 16px 30px -14px rgba(22,60,53,.7)}
+.btn:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .7s var(--ease)}
+.btn:hover:after{left:130%}
+.step,blockquote,.stat{transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
+.step:hover{transform:translateY(-6px);box-shadow:0 22px 40px -24px rgba(20,32,29,.35);border-color:var(--lime-deep)}
+.stat:hover{transform:translateY(-4px);border-color:rgba(201,242,139,.6)}
+.step .n{transition:transform .5s var(--ease)}
+.step:hover .n{transform:rotate(-8deg) scale(1.08)}
+.mock{transition:transform .6s var(--ease)}
+.phone{transition:transform .6s var(--ease)}
+details p{overflow:hidden}
+summary:after{transition:transform .3s var(--ease)}
+details[open] summary:after{transform:rotate(180deg)}
+.final{background:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgba(201,242,139,.22),transparent 55%),var(--teal)}
+.mobile-cta{display:none;text-decoration:none}
+@media (max-width:640px){
+  .mobile-cta{display:flex;position:fixed;left:16px;right:16px;bottom:16px;z-index:55;justify-content:center;transform:translateY(140%);transition:transform .45s var(--ease)}
+  .mobile-cta.show{transform:none}
+  .mobile-cta .btn{width:100%;justify-content:center;box-shadow:0 14px 30px -10px rgba(20,32,29,.55)}
+  .glow.g1{width:340px;height:340px}
+}
+/* scroll reveal (only when JS is on, so the page never stays hidden) */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+.js .rv.rv-left{transform:translateX(-36px)}
+.js .rv.rv-right{transform:translateX(36px)}
+.js .rv.rv-zoom{transform:scale(.94)}
+.js .rv.in{opacity:1;transform:none}
+.js .mock.rv.in{transform:rotate(1.2deg)}
+@media (max-width:900px){.js .mock.rv.in{transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .js .rv{opacity:1;transform:none;transition:none}
+  .glow,.btn:after{animation:none;transition:none}
+  .navbar,.progress{transition:none}
+}
 </style>
 </head>
 <body>
 
-<div class="wrap">
+<div class="navbar"><div class="wrap">
   <nav>
     <a class="brand" href="#">
       <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#2C6B5F"/><g fill="#C9F28B"><circle cx="32" cy="15" r="5"/><circle cx="15" cy="28" r="5"/><circle cx="49" cy="28" r="5"/><circle cx="22" cy="47" r="5"/><circle cx="42" cy="47" r="5"/></g><path d="M25 32l5 5 10-10" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -223,7 +272,11 @@ footer.site{padding:0 0 48px;color:var(--muted);font-size:14px;display:flex;just
     </a>
     <a class="btn" href="https://discord.gg/WGfWK3nVrb">Join now</a>
   </nav>
+</div></div>
+<div class="progress" aria-hidden="true"></div>
+<div class="wrap">
 
+  <div class="glow g1" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div>
   <header class="hero">
     <div>
       <span class="eyebrow"><span class="dot"></span>Warm-up open now · Round 2 starts Monday 4 January</span>
@@ -420,6 +473,77 @@ footer.site{padding:0 0 48px;color:var(--muted);font-size:14px;display:flex;just
   var LOOP=19500;
   function run(){steps.forEach(function(s){setTimeout(s[1],s[0])});setTimeout(run,LOOP)}
   run();
+})();
+</script>
+
+<a class="mobile-cta" href="https://discord.gg/WGfWK3nVrb" aria-hidden="true" tabindex="-1"><span class="btn lime">Join free, start today →</span></a>
+<script>
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  // reveal on scroll, staggered inside each group
+  function mark(sel,kind,step){$$(sel).forEach(function(el,i){el.classList.add('rv');if(kind)el.classList.add(kind);el.style.setProperty('--d',(i*(step||0))+'s')})}
+  mark('.hero > div:first-child > *',null,.09);
+  mark('.hero .mock','rv-right');
+  mark('.band .kicker, .band h2',null,.08);
+  mark('.stat',null,.1);
+  mark('.globe > *',null,.12);
+  mark('.block h2, .block .intro');
+  mark('.step',null,.12);
+  mark('.points span',null,.05);
+  mark('.split > :not(.phone)','rv-left');
+  mark('.split .phone','rv-zoom');
+  mark('.list li',null,.08);
+  mark('.board','rv-zoom');
+  mark('.board .bubble',null,.05);
+  mark('details',null,.06);
+  mark('.final','rv-zoom');
+  var rv=$$('.rv');
+  if(reduce||!('IntersectionObserver' in window)){rv.forEach(function(e){e.classList.add('in')})}
+  else{
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.12});
+    rv.forEach(function(e){io.observe(e)});
+  }
+  // count up the stats when they appear
+  $$('.stat b').forEach(function(b){
+    var t=b.textContent.trim(), m=t.match(/^(\d+)(.*)$/); if(!m||reduce) return;
+    var end=+m[1], rest=m[2]; b.textContent='0'+rest;
+    var o=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;o.disconnect();
+      var t0=null;function f(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/1400),e=1-Math.pow(1-k,3);b.textContent=Math.round(end*e)+rest;if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)},{threshold:.5});
+    o.observe(b);
+  });
+  // sticky nav style, progress bar, mobile button
+  var nav=document.querySelector('.navbar'), bar=document.querySelector('.progress'), cta=document.querySelector('.mobile-cta'),
+      hero=document.querySelector('.hero'), fin=document.querySelector('.final'), ticking=false;
+  function onScroll(){
+    var y=window.scrollY, h=document.documentElement.scrollHeight-innerHeight;
+    nav.classList.toggle('scrolled',y>10);
+    bar.style.setProperty('--p',h>0?(y/h).toFixed(4):0);
+    var past=hero&&hero.getBoundingClientRect().bottom<0, atEnd=fin&&fin.getBoundingClientRect().top<innerHeight;
+    cta.classList.toggle('show',!!past&&!atEnd);
+    ticking=false;
+  }
+  addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+  onScroll();
+  // gentle 3D tilt on the Discord preview and phone (desktop mouse only)
+  if(!reduce&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    $$('.mock, .phone').forEach(function(el){
+      var base=el.classList.contains('mock')?' rotate(1.2deg)':'';
+      el.addEventListener('mousemove',function(e){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+        el.style.transform='perspective(900px) rotateY('+(x*6)+'deg) rotateX('+(-y*6)+'deg)'+base});
+      el.addEventListener('mouseleave',function(){el.style.transform=''});
+    });
+    var f=document.querySelector('.final');
+    if(f)f.addEventListener('mousemove',function(e){var r=f.getBoundingClientRect();f.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');f.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')});
+  }
+  // smooth opening and closing for the FAQ
+  $$('details').forEach(function(d){
+    var s=d.querySelector('summary'), p=d.querySelector('p'); if(!s||!p||reduce) return;
+    s.addEventListener('click',function(ev){ev.preventDefault();
+      if(d.open){var h=p.scrollHeight;p.animate([{height:h+'px',opacity:1},{height:'0px',opacity:0}],{duration:260,easing:'ease'}).onfinish=function(){d.open=false}}
+      else{d.open=true;var h2=p.scrollHeight;p.animate([{height:'0px',opacity:0},{height:h2+'px',opacity:1}],{duration:320,easing:'cubic-bezier(.22,1,.36,1)'})}
+    });
+  });
 })();
 </script>
 </body>
