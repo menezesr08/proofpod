@@ -325,6 +325,31 @@ h1 em,h2 em{font-style:italic;font-weight:500}
 @media (max-width:900px){.paths{grid-template-columns:1fr 1fr;gap:28px 20px}}
 @media (max-width:560px){.paths{grid-template-columns:1fr}.eyebrow{flex-wrap:wrap;row-gap:4px}.eyebrow .sep{display:none}}
 @media (prefers-reduced-motion:reduce){.mq-track{animation:none}}
+
+/* guide video */
+.guide{margin:48px 0 0;display:grid;grid-template-columns:minmax(0,520px) 1fr;gap:40px;align-items:center}
+.guide video{width:100%;aspect-ratio:1/1;border-radius:24px;background:#1e1f22;box-shadow:0 30px 60px -30px rgba(20,32,29,.5);display:block}
+.guide figcaption{font-size:18px;color:var(--muted);max-width:34ch}
+.guide figcaption b{display:block;font-family:Fraunces,Georgia,serif;font-size:30px;font-weight:650;color:var(--ink);margin-bottom:10px;letter-spacing:-.015em}
+@media (max-width:900px){.guide{grid-template-columns:1fr;gap:18px}.guide figcaption{order:-1}}
+
+/* also included */
+.extras{margin-top:56px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px 30px}
+.extras-label{font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.extras ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px 24px}
+.extras li{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.extras svg{width:20px;height:20px;flex:none}
+.extras svg circle{fill:var(--lime)}
+.extras svg path{fill:none;stroke:var(--teal-deep);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:900px){.extras ul{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.extras{padding:22px}.extras ul{grid-template-columns:1fr}}
+/* make the video feel like a feature, not an afterthought */
+.guide{background:var(--teal-deep);border-radius:32px;padding:40px;color:#E6EEE9;grid-template-columns:minmax(0,460px) 1fr;gap:48px}
+.guide video{box-shadow:0 24px 50px -20px rgba(0,0,0,.6)}
+.guide figcaption{color:#C9D6D2}
+.guide figcaption b{color:#fff;font-size:clamp(28px,3vw,40px)}
+.guide .play-note{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-weight:700;color:var(--lime);font-size:15px}
+@media (max-width:900px){.guide{padding:22px;border-radius:24px;grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -419,9 +444,15 @@ h1 em,h2 em{font-style:italic;font-weight:500}
       <div class="step"><div class="n">2</div><h3>Join your pod</h3><p>You're placed in a small group of people in a similar time zone. They see your check-ins, and you see theirs.</p></div>
       <div class="step"><div class="n">3</div><h3>Check in with proof</h3><p>Post a photo, voice note or quick message. Tap which habit it was. The bot does the rest.</p></div>
     </div>
-    <div class="points">
-      <span>Points for every habit</span><span>Streaks</span><span>Leaderboard &amp; prizes</span><span>Pod standings</span><span>Daily reminders</span><span>A bot with jokes</span><span>Your own summary card at the end</span>
+    <figure class="guide">
+      <video src="video/guide.mp4" poster="video/guide-poster.jpg" muted loop playsinline preload="none" controls aria-label="Video: a text check-in, a photo check-in, then /me and /leaderboard in Discord"></video>
+      <figcaption><b>See how it works.</b> A text check-in, a photo check-in, then your points and the leaderboard. This is exactly what you'll see in Discord.<span class="play-note">▶ Plays as you scroll · tap to pause</span></figcaption>
+    </figure>
+    <div class="extras">
+      <div class="extras-label">Also included</div>
+      <ul><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.5 10.4l3 3 6-6.6"/></svg>Points for every habit</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.5 10.4l3 3 6-6.6"/></svg>Streaks and streak roles</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.5 10.4l3 3 6-6.6"/></svg>Leaderboard and prizes</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.5 10.4l3 3 6-6.6"/></svg>Pod standings</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.5 10.4l3 3 6-6.6"/></svg>Daily reminders at your time</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.5 10.4l3 3 6-6.6"/></svg>A bot with jokes</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.5 10.4l3 3 6-6.6"/></svg>Your own summary card at the end</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.5 10.4l3 3 6-6.6"/></svg>Free, always</li></ul>
     </div>
+
   </section>
 
   <section class="block" style="padding-top:0" id="paths">
@@ -552,12 +583,14 @@ h1 em,h2 em{font-style:italic;font-weight:500}
   mark('.globe > *',null,.12);
   mark('.block h2, .block .intro');
   mark('.step',null,.12);
-  mark('.points span',null,.05);
+  mark('.extras li',null,.04);
   mark('.split > :not(.phone)','rv-left');
   mark('.split .phone','rv-zoom');
   mark('.list li',null,.08);
   mark('#paths .kicker, #paths h2, #paths .intro',null,.06);
   mark('.path',null,.1);
+  mark('.guide video','rv-zoom');
+  mark('.guide figcaption','rv-right');
   mark('.mq-label');
   mark('.board','rv-zoom');
   mark('.board .bubble',null,.05);
@@ -602,6 +635,14 @@ h1 em,h2 em{font-style:italic;font-weight:500}
     });
     var f=document.querySelector('.final');
     if(f)f.addEventListener('mousemove',function(e){var r=f.getBoundingClientRect();f.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');f.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')});
+  }
+
+  // guide video: only play while it's on screen (saves data), never for reduced motion
+  var gv=document.querySelector('.guide video');
+  if(gv&&'IntersectionObserver' in window&&!reduce){
+    new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){gv.preload='auto';var p=gv.play();if(p&&p.catch)p.catch(function(){})}else{gv.pause()}
+    })},{threshold:.4}).observe(gv);
   }
   // smooth opening and closing for the FAQ
   $$('details').forEach(function(d){
