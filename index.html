@@ -16,7 +16,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232C6B5F'/%3E%3Cg fill='%23C9F28B'%3E%3Ccircle cx='32' cy='15' r='5'/%3E%3Ccircle cx='15' cy='28' r='5'/%3E%3Ccircle cx='49' cy='28' r='5'/%3E%3Ccircle cx='22' cy='47' r='5'/%3E%3Ccircle cx='42' cy='47' r='5'/%3E%3C/g%3E%3Cpath d='M25 32l5 5 10-10' stroke='white' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --teal:#2C6B5F; --teal-deep:#163C35; --lime:#C9F28B; --lime-deep:#9FD45A;
@@ -212,6 +212,18 @@ footer.site{padding:0 0 48px;color:var(--muted);font-size:14px;display:flex;just
   .hero p.lead{font-size:18px}
 }
 
+
+/* founder note */
+.founder{display:grid;grid-template-columns:320px 1fr;gap:56px;align-items:center}
+.founder .pic{position:relative;margin:0}
+.founder .pic img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:34% 40%;border-radius:28px;transform:rotate(-2deg);box-shadow:0 30px 60px -30px rgba(20,32,29,.45)}
+.founder .pic figcaption{position:absolute;left:-12px;bottom:26px;background:var(--lime);color:var(--ink);font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;transform:rotate(-4deg);box-shadow:0 10px 20px -12px rgba(20,32,29,.5)}
+.founder .kicker{color:var(--teal);font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.founder .kicker:before{content:"";width:28px;height:3px;border-radius:3px;background:var(--lime-deep)}
+.block .founder h2{font-size:clamp(28px,3.4vw,42px);margin-bottom:22px;max-width:18ch}
+.founder p{font-size:18px;line-height:1.65;color:#2c3a36;margin:0 0 16px}
+.founder .sign{font-family:Caveat,cursive;font-size:44px;color:var(--teal);margin-top:6px;line-height:1}
+@media (max-width:900px){.founder{grid-template-columns:1fr;gap:28px}.founder .pic{max-width:240px}}
 /* ===== motion & polish ===== */
 :root{--ease:cubic-bezier(.22,1,.36,1)}
 body{overflow-x:hidden}
@@ -403,6 +415,21 @@ details[open] summary:after{transform:rotate(180deg)}
       </div>
     </section>
 
+  <section class="block" style="padding-top:0" id="story">
+    <div class="founder">
+      <figure class="pic"><img src="img/rohan.jpg" alt="Rohan, founder of Proofpod, in the mountains" loading="lazy" width="900" height="727"><figcaption>👋 Rohan, founder</figcaption></figure>
+      <div>
+        <div class="kicker">Why I started Proofpod</div>
+        <h2>I kept quitting. So I stopped doing it alone.</h2>
+        <p>Hey, I'm Rohan. I've struggled to stick to habits all my life. I spent a lot of time studying and trying different techniques, and while they worked for a while, they rarely lasted. The biggest reason I failed was that I tried to do it alone. There was no one to keep me accountable, it got boring, and I quit.</p>
+        <p>So I created Proofpod: a community built on becoming better and sticking to your habits. My goal is to make habit tracking fun, engaging, and something that actually keeps you accountable.</p>
+        <p>Like any new idea, I didn't know if it would work. So in round 1, I was pleasantly surprised by how many people stuck to their habits. Not perfectly, but most did more than they would have on their own. Together we built a friendly community that supports and encourages each other, while keeping it fun and light.</p>
+        <p>I want Proofpod to be the go-to place for building any habit, big or small. After many experiments, I know one thing for sure: everyone has so much potential. Sometimes they just need a bit of guidance, direction and a solid community.</p>
+        <div class="sign">— Rohan</div>
+      </div>
+    </div>
+  </section>
+
   <section class="block" style="padding-top:0" id="faq">
     <h2>Questions</h2>
     <details><summary>Round 2 is in January. Can I start now?</summary><p>Yes! There's a relaxed warm-up running now. Join the Discord, tap 🚀 Join Proofpod, and you can start checking in today, to get used to everything before round 2. There are no prizes in the warm-up, and everyone starts again at 0 points on 4 January.</p></details>
@@ -496,6 +523,8 @@ details[open] summary:after{transform:rotate(180deg)}
   mark('.list li',null,.08);
   mark('.board','rv-zoom');
   mark('.board .bubble',null,.05);
+  mark('.founder .pic','rv-left');
+  mark('.founder > div > *',null,.08);
   mark('details',null,.06);
   mark('.final','rv-zoom');
   var rv=$$('.rv');
