@@ -297,6 +297,34 @@ h1 em,h2 em{font-style:italic;font-weight:500}
 .points span{background:none;border:0;padding:0;font-size:15px;font-weight:600;color:var(--ink)}
 .points span+span:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--lime-deep);margin:0 14px 2px 0;vertical-align:middle}
 .list .ic{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:600;font-size:22px;color:var(--lime-deep);min-width:34px}
+
+/* hero proof line */
+.eyebrow .stars{color:#E6A700;letter-spacing:1px;font-size:13px}
+.eyebrow .sep{width:1px;height:14px;background:var(--line);margin:0 4px}
+/* moving strip of real habits */
+.marquee{padding:8px 0 40px;overflow:hidden}
+.mq-label{text-align:center;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.mq-track{display:flex;width:max-content;animation:mq 60s linear infinite;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee{-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mq-track{-webkit-mask:none;mask:none}
+.marquee:hover .mq-track{animation-play-state:paused}
+.mq-row{display:flex;gap:12px;padding-right:12px}
+.hb{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:600;font-size:15px}
+.hb .fl{font-size:16px}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* paths */
+.kicker.k-ink{color:var(--teal);font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.kicker.k-ink:before{content:"";width:28px;height:3px;border-radius:3px;background:var(--lime-deep)}
+.paths{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:8px}
+.path{border-top:3px solid var(--lime-deep);padding-top:18px}
+.path h3{font-size:24px;margin-bottom:12px}
+.path ul{list-style:none;padding:0;margin:0 0 14px}
+.path li{padding:8px 0;border-bottom:1px solid var(--line);font-weight:600}
+.path p{margin:0;color:var(--muted);font-size:15px}
+.path p b{color:var(--ink)}
+@media (max-width:900px){.paths{grid-template-columns:1fr 1fr;gap:28px 20px}}
+@media (max-width:560px){.paths{grid-template-columns:1fr}.eyebrow{flex-wrap:wrap;row-gap:4px}.eyebrow .sep{display:none}}
+@media (prefers-reduced-motion:reduce){.mq-track{animation:none}}
 </style>
 </head>
 <body>
@@ -316,7 +344,7 @@ h1 em,h2 em{font-style:italic;font-weight:500}
   <div class="glow g1" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div>
   <header class="hero">
     <div>
-      <span class="eyebrow"><span class="dot"></span>Warm-up open now · Round 2 starts Monday 4 January</span>
+      <span class="eyebrow"><span class="stars" aria-label="5 out of 5">★★★★★</span>Rated 5/5 by round 1 members<span class="sep"></span><span class="dot"></span>Round 2 starts Mon 4 Jan</span>
       <h1>Build habits with a group that keeps you <em>honest</em>.</h1>
       <p class="lead">A free 4-week habit challenge. Pick 3 daily habits, join a small pod, and show proof every day.</p>
       <div class="ctas">
@@ -369,6 +397,10 @@ h1 em,h2 em{font-style:italic;font-weight:500}
     </div>
   </header>
 </div>
+<div class="marquee" aria-label="Some of our members' real habits">
+  <div class="mq-label">Real habits from real members</div>
+  <div class="mq-track"><div class="mq-row"><span class="hb"><span class="fl">🇮🇳</span>150 practice questions a day</span><span class="hb"><span class="fl">🇵🇭</span>1 hour of exercise</span><span class="hb"><span class="fl">🇩🇪</span>German practice</span><span class="hb"><span class="fl">🇬🇧</span>Read 5 pages</span><span class="hb"><span class="fl">🇫🇷</span>20 minute workout</span><span class="hb"><span class="fl">🇺🇸</span>10,000 steps</span><span class="hb"><span class="fl">🇵🇰</span>Pray 5 times a day</span><span class="hb"><span class="fl">🇸🇬</span>Walk after dinner</span><span class="hb"><span class="fl">🇹🇷</span>1.5L of warm water</span><span class="hb"><span class="fl">🇵🇦</span>Sleep by 10pm</span><span class="hb"><span class="fl">🇮🇳</span>Journal 2 pages</span><span class="hb"><span class="fl">🇬🇧</span>Screen time under 3 hours</span><span class="hb"><span class="fl">🇺🇸</span>Read 20 pages</span><span class="hb"><span class="fl">🇮🇳</span>Meditate for 15 minutes</span></div><div class="mq-row" aria-hidden="true"><span class="hb"><span class="fl">🇮🇳</span>150 practice questions a day</span><span class="hb"><span class="fl">🇵🇭</span>1 hour of exercise</span><span class="hb"><span class="fl">🇩🇪</span>German practice</span><span class="hb"><span class="fl">🇬🇧</span>Read 5 pages</span><span class="hb"><span class="fl">🇫🇷</span>20 minute workout</span><span class="hb"><span class="fl">🇺🇸</span>10,000 steps</span><span class="hb"><span class="fl">🇵🇰</span>Pray 5 times a day</span><span class="hb"><span class="fl">🇸🇬</span>Walk after dinner</span><span class="hb"><span class="fl">🇹🇷</span>1.5L of warm water</span><span class="hb"><span class="fl">🇵🇦</span>Sleep by 10pm</span><span class="hb"><span class="fl">🇮🇳</span>Journal 2 pages</span><span class="hb"><span class="fl">🇬🇧</span>Screen time under 3 hours</span><span class="hb"><span class="fl">🇺🇸</span>Read 20 pages</span><span class="hb"><span class="fl">🇮🇳</span>Meditate for 15 minutes</span></div></div>
+</div>
 
 <section class="band">
   <div class="wrap">
@@ -389,8 +421,8 @@ h1 em,h2 em{font-style:italic;font-weight:500}
 
 <div class="wrap">
   <section class="block" id="how">
-    <h2>How it works</h2>
-    <p class="intro">Simple enough to do every day. Social enough that you actually do it.</p>
+    <h2>Three steps. Every day.</h2>
+    <p class="intro">How it works: simple enough to do every day, social enough that you actually do it.</p>
     <div class="steps">
       <div class="step"><div class="n">1</div><h3>Pick 3 habits</h3><p>Anything that matters to you: exercise, study, reading, water, sleep, prayer, your side project. Small ones count.</p></div>
       <div class="step"><div class="n">2</div><h3>Join your pod</h3><p>You're placed in a small group of people in a similar time zone. They see your check-ins, and you see theirs.</p></div>
@@ -401,6 +433,12 @@ h1 em,h2 em{font-style:italic;font-weight:500}
     </div>
   </section>
 
+  <section class="block" style="padding-top:0" id="paths">
+    <div class="kicker k-ink">Find your version</div>
+    <h2>What are you working on?</h2>
+    <p class="intro">Whatever your habits are, there's an easy way to prove them.</p>
+    <div class="paths"><div class="path"><h3>Study &amp; exams</h3><ul><li>150 practice questions a day</li><li>Revise notes for 2 hours</li><li>Mock tests every week</li></ul><p><b>Proof:</b> A screenshot of your question bank, or a photo of your notes</p></div><div class="path"><h3>Fitness</h3><ul><li>1 hour of exercise</li><li>10,000 steps</li><li>Gym 3 times a week</li></ul><p><b>Proof:</b> A step count screenshot, or a quick gym photo</p></div><div class="path"><h3>Mind &amp; faith</h3><ul><li>Pray 5 times a day</li><li>Meditate for 15 minutes</li><li>Write 1 journal page</li></ul><p><b>Proof:</b> A prayer app screenshot, a blurred journal page, or a short message</p></div><div class="path"><h3>Work &amp; side projects</h3><ul><li>Edit 1 video</li><li>Learn German for 20 minutes</li><li>2 hours of deep work</li></ul><p><b>Proof:</b> A screenshot of what you made, or your learning app</p></div></div>
+  </section>
   <section class="block" style="padding-top:0">
     <div class="split">
       <div>
@@ -417,8 +455,8 @@ h1 em,h2 em{font-style:italic;font-weight:500}
   </section>
 
   <section class="block" style="padding-top:0">
-    <h2>What members said</h2>
-    <p class="intro">In their own words.</p>
+    <h2>In their own words.</h2>
+    <p class="intro">What round 1 members told us.</p>
     <div class="board" aria-label="Things members said">
         <span class="bubble big" style="--s:30px;--r:-3deg;--o:1">“It's part of my life now. My body feels stiff if I don't exercise.”</span>
         <span class="bubble" style="--s:17px;--r:4deg;--o:0.85">“It really cheered me on”</span>
@@ -541,6 +579,9 @@ h1 em,h2 em{font-style:italic;font-weight:500}
   mark('.split > :not(.phone)','rv-left');
   mark('.split .phone','rv-zoom');
   mark('.list li',null,.08);
+  mark('#paths .kicker, #paths h2, #paths .intro',null,.06);
+  mark('.path',null,.1);
+  mark('.mq-label');
   mark('.board','rv-zoom');
   mark('.board .bubble',null,.05);
   mark('.founder .pic','rv-left');
